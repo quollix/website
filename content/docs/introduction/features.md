@@ -3,6 +3,8 @@ title: "Features"
 weight: 10
 ---
 
+This article summarizes the features available in Quollix and the apps it integrates with.
+
 ## Access policy
 
 Admins can set an [access policy]({{< relref "docs/usage/installed-apps/_index.md" >}}) for each app individually, for example restricting access to registered users or making an app public so anyone can use it without an account.
@@ -69,7 +71,7 @@ Quollix also supports [federation]({{< relref "docs/usage/federation/_index.md" 
 ## Terminal
 
 Provides [browser-based shell access]({{< relref "docs/usage/terminal.md" >}}) to app containers.
-It allows administrators to directly interact with running apps for tasks such as initial setup, troubleshooting, maintenance, configuration changes, and advanced debugging, without requiring SSH access to the host system.
+It allows administrators to directly interact with running apps without requiring SSH access to the host system.
 
 ## VPN server
 

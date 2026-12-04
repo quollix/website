@@ -13,13 +13,14 @@ The options are:
 
 | Deployment option       | DNS         | VPN                         | Main benefit                                         |
 | ----------------------- | ----------- | --------------------------- | ---------------------------------------------------- |
-| 1. Public cloud server  | Public DNS  | Not required                | Direct access from anywhere                          |
+| 1. Public cloud server  | Public DNS  | Not required                | Access from anywhere over the internet               |
 | 2. Private cloud server | Private DNS | Required for user access    | Private access without maintaining physical hardware |
 | 3. Private LAN server   | Private DNS | Optional, for remote access | Runs on your own hardware, maximum data privacy      |
 
 {{< alert title="Discouraged" color="warning" >}}
-Exposing HTTP(S) ports to the internet increases the server's exposure to attacks.
-If your requirements allow it, we recommend keeping the server private behind a LAN or VPN.
+Exposing a server to the internet increases its exposure to attacks.
+This includes attacks that exploit newly discovered vulnerabilities.
+When possible, keep the server on a private LAN, optionally with VPN access.
 {{< /alert >}}
 
 We discourage exposing the Quollix server HTTP(S) ports on your LAN directly to the internet.

@@ -17,4 +17,4 @@ To get started, clone the [Quollix source code](https://github.com/quollix/quoll
 Quollix uses the [elastic/go-grok](https://github.com/elastic/go-grok) library for pattern-based log parsing.
 Supporting a new app may only require reusing an existing parser or adding a simple Grok pattern and registering the parser for the Compose service name.
 Other log formats may require custom parsing logic.
-In all cases, please implement unit tests for the parsers and use real logs from the service concerned as test input.
+In all cases, please implement unit tests for the parsers and use real logs from the service as test input.

@@ -1,4 +1,4 @@
-module github.com/quollix/docs
+module github.com/quollix/website
 
 go 1.22.8
 

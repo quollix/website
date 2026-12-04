@@ -9,7 +9,7 @@ no_list: true
   <p style="max-width: 500px">
     Quollix is an open source self-hosting platform for Docker Compose based web apps such as Nextcloud and Vaultwarden.
     It aims to minimize the time and knowledge required to get your own infrastructure running.
-    Quollix automates recurring tasks such as updates, backups, certificate generation, routing, log centralization and resource monitoring, and provides native Single Sign-On integration via OpenId Connect.
+    Quollix automates recurring tasks such as updates, backups, certificate generation, routing, log centralization and resource monitoring, and provides native single sign-on integration via OpenId Connect.
   </p>
   </div>
 </div>
@@ -35,10 +35,6 @@ Start where it best matches your interests and experience:
 - **Ready to try it out?**<br>
   → [Getting Started]({{< relref "docs/getting-started/_index.md" >}})<br>
   Deploy Quollix and get your first apps running.
-
-- **Interested in self-hosting?**<br>
-  → [Self-Hosting]({{< relref "docs/self-hosting/_index.md" >}})<br>
-  Background information and guidance for operating Quollix.
 
 - **Want to get involved?**<br>
   → [Community]({{< relref "docs/project/community/_index.md" >}})<br>

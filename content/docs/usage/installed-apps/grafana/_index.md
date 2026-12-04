@@ -36,12 +36,10 @@ If you restore that backup, logs and metrics collected after it was created will
 
 ## Dashboards
 
-Official Grafana dashboards are included with the app and available as soon as it starts.
-Use them to analyze app and host metrics and logs.
-
-You can create your own dashboards, or duplicate an official dashboard and edit your copy.
-Changes made directly to an official dashboard are overwritten with its original version when the Grafana app restarts.
-Therefore, we recommend creating your own dashboards instead of editing the official ones.
+Official Grafana dashboards are available as soon as Grafana starts.
+Use them to analyze metrics and logs for apps and hosts.
+You can’t edit and save official dashboards.
+Instead, create your own dashboard or duplicate an official one and edit the copy.
 
 For details on available metrics and log fields, see [Grafana details]({{< relref "docs/usage/installed-apps/grafana/grafana-details.md" >}}).
 

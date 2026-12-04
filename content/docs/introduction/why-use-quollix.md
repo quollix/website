@@ -5,18 +5,18 @@ weight: 5
 
 ## Ownership and portability
 
-- **Open source**: Quollix is fully open source under the permissive MIT License, which keeps legal complexity low.
-- **Migration support**: Move Quollix to a new server by restoring app backups on a fresh instance.
+- **Open source**: Quollix is fully open source under the permissive [MIT License](https://github.com/quollix/quollix/blob/main/LICENSE), which keeps legal complexity low.
+- **Migration support**: [Migrate Quollix from one server to another]({{< relref "docs/self-hosting/server-migration.md" >}}) with little effort.
 - **Vendor independence**: The properties above mean users are not locked into a single vendor.
 
 ## Installation and administration
 
 - **Setup**: Quollix provides a [guided installation]({{< relref "docs/getting-started/_index.md" >}}) flow with limited prerequisites.
-- **Automated maintenance**: Quollix can update installed apps, create backups, and run selected [service migrations]({{< relref "docs/project/app-store/service-migration.md" >}}) automatically. For example, updating Postgres to a new major version no longer requires administrators to run the migration commands by hand.
-- **Generated secrets**: Quollix generates app secrets automatically, so app installations do not need manual secret generation or injection steps.
+- **Automated maintenance**: Quollix can [update installed apps and create backups]({{< relref "docs/usage/settings/maintenance.md" >}}), and run selected [service migrations]({{< relref "docs/project/app-store/service-migration.md" >}}) automatically. For example, updating Postgres to a new major version no longer requires administrators to run the migration commands by hand.
+- **Generated secrets**: Quollix generates [app secrets]({{< relref "docs/usage/app-secrets.md" >}}) automatically, so app installations do not need manual secret generation or injection steps.
 - **Official apps**: The Quollix team maintains [app definitions]({{< relref "docs/project/terminology.md" >}}) for selected services. See [official apps]({{< relref "/docs/introduction/apps.md" >}}) for the current list.
-- **Unified user management**: Users can access multiple apps with one Quollix account through built-in OIDC integration.
-- **Private network support**: Quollix can issue Let's Encrypt certificates for home lab and private-network deployments without requiring a public-facing server.
+- **Unified user management**: Users can access multiple apps with one Quollix account through built-in [OIDC integration]({{< relref "docs/usage/app-sso.md" >}}).
+- **Private network support**: Quollix can issue Let's Encrypt certificates for [home lab and private-network deployments]({{< relref "docs/self-hosting/deployment-options.md" >}}) without requiring a public-facing server.
 - **Private remote access**: The integrated [AdGuard DNS server]({{< relref "docs/usage/installed-apps/adguard.md" >}}) and [WgEasy VPN server]({{< relref "docs/usage/installed-apps/wgeasy.md" >}}) support setting up a private network with secure remote access.
 - **Log centralization and resource monitoring**: Integration with the [Grafana app]({{< relref "docs/usage/installed-apps/grafana" >}}) reduces the setup needed for collecting logs and resource usage metrics, structuring logs, and visualizing them.
 
@@ -40,12 +40,12 @@ weight: 5
 
 - **Data location**: Run Quollix on infrastructure you choose, so you decide where app data is stored and processed.
 - **Hardware flexibility**: Quollix supports AMD64 and ARM64 servers, including compatible Raspberry Pi systems. Installed apps may have their own architecture requirements.
-- **Resource usage**: Most resource consumption comes from installed apps and user activity. Small deployments can run on low-power hardware.
+- **Resource usage**: For a small deployment and lightweight apps, Quollix can run on low-power hardware, such as a Raspberry Pi, and use little energy. Most resource use comes from the installed apps and user activity, so requirements vary by workload.
 - **Backup location**: Store end-to-end encrypted app backups on a backup server you choose.
 
 ## Security model
 
 - **Threat model**: Quollix documents its security assumptions, risks, and mitigations in the [threat model]({{< relref "/docs/self-hosting/threat-model.md" >}}).
-- **Container isolation**: Each app runs with isolated networking and storage, limiting direct interaction between apps.
-- **Supply-chain protection**: Official app definitions are cryptographically signed and verified during installation.
-- **Access control**: Quollix provides groups and per-app access policies.
+- **Container isolation**: Each app runs with [isolated networking and storage]({{< relref "docs/self-hosting/threat-model.md#container-isolation" >}}), limiting direct interaction between apps.
+- **Supply-chain protection**: Official app definitions are [cryptographically signed and verified]({{< relref "docs/self-hosting/threat-model.md#supply-chain-security" >}}) during installation.
+- **Access control**: Quollix provides [groups]({{< relref "docs/usage/groups.md" >}}) and [per-app access policies]({{< relref "docs/self-hosting/threat-model.md#access-control" >}}).
