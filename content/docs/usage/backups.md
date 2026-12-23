@@ -4,7 +4,7 @@ title: "Backups"
 
 {{< ui-location "Apps" "Backups" >}}
 
-Once a [backup server]({{< relref "docs/usage/settings/backup-server.md" >}}) has been configured in the settings, users can create backups of each app on the [installed apps]({{< relref "docs/usage/installed-apps/_index.md" >}}) page.
+Once a [backup server]({{< relref "docs/usage/settings/backup-server.md" >}}) has been configured in the settings, users can create backups of each app on the [installed apps]({{< relref "docs/usage/installed-apps" >}}) page.
 The backups page allows you to view and restore backups of apps.
 
 {{< alert title="Note" color="warning" >}}

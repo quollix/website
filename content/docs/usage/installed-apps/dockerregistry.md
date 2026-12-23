@@ -20,7 +20,7 @@ It is intended for LAN environments where multiple clients can reuse cached imag
 
 ## Configure server
 
-On the [installed apps]({{< relref "docs/usage/installed-apps/_index.md" >}}) page, set this app's access policy to `Public` so Docker clients can access it without Quollix authentication.
+On the [installed apps]({{< relref "docs/usage/installed-apps" >}}) page, set this app's access policy to `Public` so Docker clients can access it without Quollix authentication.
 
 ## Configure Docker clients
 

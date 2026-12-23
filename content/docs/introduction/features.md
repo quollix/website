@@ -7,12 +7,16 @@ This article summarizes the features available in Quollix and the apps it integr
 
 ## Access policy
 
-Admins can set an [access policy]({{< relref "docs/usage/installed-apps/_index.md" >}}) for each app individually, for example restricting access to registered users or making an app public so anyone can use it without an account.
+Admins can set an [access policy]({{< relref "docs/usage/installed-apps" >}}) for each app individually, for example restricting access to registered users or making an app public so anyone can use it without an account.
 Public access can be used for blogs, forums, and websites.
 
 ## Alerts
 
 Quollix can email administrators about potential server issues through [email alerts]({{< relref "docs/usage/alerts.md" >}}), such as high CPU, memory, or disk usage.
+
+## App extensions
+
+[App extensions]({{< relref "docs/usage/app-extensions.md" >}}) let you enable optional containers that extend the functionality of installed apps.
 
 ## App store
 
@@ -66,7 +70,7 @@ Quollix can also act as an OIDC client, so users can sign in to Quollix through 
 Potential providers include Google, Microsoft Entra ID, authentik, Okta, or another Quollix server.
 Quollix uses generic OIDC client support and should work with standards-compliant providers.
 
-Quollix also supports [federation]({{< relref "docs/usage/federation/_index.md" >}}), allowing multiple Quollix servers to share identity.
+Quollix also supports [federation]({{< relref "docs/usage/federation" >}}), allowing multiple Quollix servers to share identity.
 
 ## Terminal
 

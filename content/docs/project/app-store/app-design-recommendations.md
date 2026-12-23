@@ -2,7 +2,7 @@
 title: "App design recommendations"
 ---
 
-This article is meant for developers who want to distribute their software through the [App Store]({{< relref "docs/project/app-store/_index.md" >}}).
+This article is meant for developers who want to distribute their software through the [App Store]({{< relref "docs/project/app-store" >}}).
 You are free to design your app in any way you like.
 However, following the recommendations ensures smooth integration with Quollix and improves the experience for administrators and end users.
 

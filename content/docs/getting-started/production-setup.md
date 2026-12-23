@@ -8,7 +8,7 @@ The examples assume a base domain such as `example.com`, referred to below as `<
 A prerequisite is, that you own the domain.
 
 1. **Choose a** [**deployment option**]({{< relref "docs/self-hosting/deployment-options.md" >}}).
-1. **Install Docker**: install Docker on the server, see [Getting started]({{< relref "docs/getting-started/_index.md" >}}).
+1. **Install Docker**: install Docker on the server, see [Getting started]({{< relref "docs/getting-started" >}}).
 1. **Create the Docker Compose file**: add a `docker-compose.yml` file:
 
 ```yaml
@@ -41,10 +41,10 @@ sudo docker compose up -d
 sudo docker logs quollix_quollix_quollix | grep "initial admin password"
 ```
 
-7. **Sign in**: use the username `administrator` with the generated password from the logs. After signing in, open the [Settings]({{< relref "docs/usage/settings/_index.md" >}}) page in Quollix.
+7. **Sign in**: use the username `administrator` with the generated password from the logs. After signing in, open the [Settings]({{< relref "docs/usage/settings" >}}) page in Quollix.
 
 1. **Set the base domain**: set [base domain]({{< relref "docs/usage/settings/base-domain.md" >}}) to `<base-domain>`, and save.
-1. **Set up a certificate**: in the [certificate]({{< relref "docs/usage/settings/certificate.md" >}}) section, start the challenge to generate a wildcard certificate, then follow the instructions until you see a success message. Restart the browser because browsers usually cache the old self-signed certificate.
+1. **Set up a certificate**: in the [certificate]({{< relref "docs/usage/settings/certificate.md" >}}) section, start the challenge, and follow the instructions to generate the certificate. Wait until you see a success message. Restart the browser because browsers usually cache the old self-signed certificate.
 
 Visiting `https://quollix.<base-domain>` should now use a certificate signed by Let's Encrypt.
 
@@ -71,9 +71,9 @@ sudo docker compose up -d
 
 We recommend completing these steps for a production server:
 
-- Set up daily updates of Quollix to receive the latest fixes and features and help keep Quollix compatible with current app definitions. Follow the [automatic updates]({{< relref "docs/self-hosting/automatic-updates.md" >}}) guide to configure a cronjob.
-- Configure a [backup server]({{< relref "docs/usage/settings/backup-server.md" >}}) so you can recover your apps if the server or its storage fails.
+- Enable [automatic updates]({{< relref "docs/self-hosting/automatic-updates.md" >}}) for the Quollix server.
+- Configure a [backup server]({{< relref "docs/usage/settings/backup-server.md" >}}) so you can recover your apps.
 - Configure [SMTP]({{< relref "docs/usage/email.md" >}}) and make sure your administrator account has a real email address so you can receive [email alerts]({{< relref "docs/usage/alerts.md" >}}) from Quollix.
-- Install the [Grafana app]({{< relref "docs/usage/installed-apps/grafana" >}}) to collect and store logs and host resource metrics.
+- Install the [Grafana app]({{< relref "docs/usage/installed-apps/grafana" >}}) to collect logs and host resource metrics.
 
-Optionally, the [Self-Hosting]({{< relref "docs/self-hosting/_index.md" >}}) section provides additional guidance for running Quollix in a self-hosted environment.
+Optionally, the [Self-Hosting]({{< relref "docs/self-hosting" >}}) section provides additional guidance for running Quollix in a self-hosted environment.

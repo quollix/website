@@ -58,7 +58,7 @@ This architecture fulfills the intent of the 3-2-1 rule as follows:
 A convenient but less private setup is to run Quollix on a VPS and use external backup storage from the same provider.
 This avoids owning server hardware, but the provider becomes part of the trust domain for the live server and may have infrastructure-level access to the running disks.
 
-In this setup, the provider is the single infrastructure trust domain so far.
+In this setup, the provider is the single infrastructure trust domain.
 Therefore, keep an additional offline copy outside the provider account, for example with `rsync` to a local machine.
 
 ## Notes on providers

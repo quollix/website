@@ -39,10 +39,10 @@ If it appears in the output, follow AdGuard Home's instructions for resolving th
 
 ## Initial setup
 
-Open AdGuard from the [installed apps]({{< relref "docs/usage/installed-apps/_index.md" >}}) page and complete the setup wizard:
+Open AdGuard from the [installed apps]({{< relref "docs/usage/installed-apps" >}}) page and complete the setup wizard:
 
-1. Change the admin web interface port from `80` to `3000`.
-2. Set the administrator username and password and finish the wizard.
+- Change the admin web interface port from `80` to `3000`.
+- Set the administrator username and password and finish the wizard.
 
 After setup, AdGuard Home may redirect to an unusable address ending in `:3000` or remain on an endless loading screen.
 In either case, reopen AdGuard from the installed apps page.
@@ -69,17 +69,14 @@ AdGuard Home provides [device-specific instructions](https://adguard-dns.io/kb/a
 
 ## Create local DNS records
 
-A DNS rewrite can make the Quollix domains resolve to the Quollix server inside the LAN.
+DNS rewrites allow devices on your LAN to reach Quollix and its apps using the server's private IP address.
+
 In the AdGuard Home web interface:
 
-1. Open **Filters → DNS rewrites**.
-2. Select **Add DNS rewrite**.
-3. Enter the [base domain]({{< relref "docs/usage/settings/base-domain" >}}) as a wildcard and the private IP address of the Quollix server. For example:
-
-```text
-Domain: *.example.com
-Answer: 192.168.1.50
-```
+- Open **Filters → DNS rewrites**.
+- Use **Add DNS rewrite** to create two records for your [base domain]({{< relref "docs/usage/settings/base-domain.md" >}}) and its subdomains:
+  - `*.<base-domain>` → `<quollix-server-private-ip>`
+  - `<base-domain>` → `<quollix-server-private-ip>`
 
 ## Limitations
 

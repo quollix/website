@@ -9,11 +9,8 @@ For example, if the base domain is `example.com`:
 
 - Quollix is available at `quollix.example.com`.
 - Installed apps are available at `<app-name>.example.com`, such as `nextcloud.example.com` or `vaultwarden.example.com`.
-- No Quollix service is served from the base domain `example.com`.
 
 For local testing, you can simply use `localhost` as the base domain.
-
-Note: This proxying requires that the domain (e.g. forgejo.company.com) resolves to the server where Quollix is installed, either via a DNS record or an entry in your system's hosts file.
 
 {{< alert title="Production changes" color="warning" >}}
 Changing the base domain in production can affect app availability, DNS resolution, TLS certificates, OIDC sign-in, and app-specific security settings.

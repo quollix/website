@@ -4,7 +4,7 @@ title: "Public services terms"
 
 _Last Updated: 29.08.2026_
 
-These Public Services Terms (“Terms”) govern access to the publicly available Quollix website and Quollix-operated public services, including the public App Store.
+These public services terms (“Terms”) govern access to the publicly available Quollix website and Quollix-operated public services, including the public App Store.
 By using these public services, you agree to these Terms.
 These Terms do not govern use, copying, modification, or distribution of the Quollix open source software itself.
 Use of the software is governed by its open source license.

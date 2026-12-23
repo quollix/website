@@ -53,4 +53,4 @@ See WireGuard's [routing configuration documentation](https://git.zx2c4.com/wire
 
 ## Access policy
 
-On the [installed apps]({{< relref "docs/usage/installed-apps/_index.md" >}}) page, keep the app's access policy set to **Admin only** so only administrators can access the VPN management interface.
+On the [installed apps]({{< relref "docs/usage/installed-apps" >}}) page, keep the app's access policy set to **Admin only** so only administrators can access the VPN management interface.

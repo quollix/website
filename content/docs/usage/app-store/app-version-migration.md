@@ -21,7 +21,7 @@ Before updating an app through migration versions, make sure the [backup server]
 Specific app versions can be marked as migration checkpoints.
 Quollix updates the app step by step along the required migration path.
 The [maintenance agent]({{< relref "docs/usage/settings/maintenance/" >}}) performs one migration step per day.
-To move faster, open [installed apps]({{< relref "docs/usage/installed-apps/_index.md" >}}) and select **Update** for the app.
+To move faster, open [installed apps]({{< relref "docs/usage/installed-apps" >}}) and select **Update** for the app.
 After each update, check that the app starts successfully and still works before running the next update.
 
 ## Manual migration
@@ -33,5 +33,5 @@ If migration checkpoints are missing, you can follow the migration path manually
 - Select the button in the **Version** column.
 - Find the next required version and update the app to that version.
   - A pre-update backup is created automatically in case the update fails.
-- Wait until the app has started successfully and can be opened from [installed apps]({{< relref "docs/usage/installed-apps/_index.md" >}}).
+- Wait until the app has started successfully and can be opened from [installed apps]({{< relref "docs/usage/installed-apps" >}}).
 - Repeat until the app reaches the target version.

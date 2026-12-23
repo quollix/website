@@ -5,7 +5,7 @@ title: "Reverse proxy setup"
 By default, Quollix listens on ports `80` and `443`, redirects HTTP traffic to HTTPS, and forwards app requests with `X-Forwarded-Proto: https`.
 This is the recommended setup when Quollix is directly reachable from browsers.
 
-If you place Quollix behind a reverse proxy, route `*.<base-domain>` to Quollix.
+If you place Quollix behind a reverse proxy, route `*.<base-domain>` and `<base-domain>` to Quollix.
 Preserve the original `Host` header so Quollix can route each request correctly.
 
 ## Common HTTPS reverse proxy setup

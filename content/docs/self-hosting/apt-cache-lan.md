@@ -29,11 +29,4 @@ Apt-Cacher NG does not cache HTTPS repository requests.
 
 ## Cache cleanup
 
-A daily cleanup job removes old package versions four days after a newer version replaces them in the upstream repository.
-Manually clearing the cache is usually unnecessary, but you can remove it, for example to reclaim disk space:
-
-```sh
-sudo systemctl stop apt-cacher-ng
-sudo find /var/cache/apt-cacher-ng -mindepth 1 -delete
-sudo systemctl start apt-cacher-ng
-```
+By default, a frequent cleanup job removes old package versions four days after a newer version replaces them in the upstream repository.

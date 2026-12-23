@@ -6,7 +6,7 @@ The website is powered by [Hugo](https://gohugo.io/) and the [Docsy](https://www
 
 ### Local development
 
-On Debian or Ubuntu, install the tools and project dependencies needed to run the website locally:
+On Debian or Ubuntu (x86-64), install the tools and project dependencies needed to run the website locally:
 
 ```bash
 bash scripts/bootstrap.sh
@@ -18,7 +18,7 @@ Start a local development server from the repository root:
 hugo server
 ```
 
-Open [http://localhost:1313](http://localhost:1313) in your browser. Hugo watches the source files and reloads the site as you make changes.
+Open <http://localhost:1313> in your browser. Hugo watches the source files and reloads the site as you make changes.
 
 ### Contributing
 

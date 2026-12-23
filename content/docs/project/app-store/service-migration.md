@@ -2,7 +2,7 @@
 title: "Service migration"
 ---
 
-This article explains service migrations that Quollix can run automatically during app updates from the [App Store]({{< relref "docs/project/app-store/_index.md" >}}).
+This article explains service migrations that Quollix can run automatically during app updates from the [App Store]({{< relref "docs/project/app-store" >}}).
 For example, updating Postgres to a new major version no longer requires administrators to run the migration commands by hand.
 The same service migration mechanism is also used when an administrator directly uploads an app version to Quollix.
 

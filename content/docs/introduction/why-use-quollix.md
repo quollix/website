@@ -11,7 +11,7 @@ weight: 5
 
 ## Installation and administration
 
-- **Setup**: Quollix provides a [guided installation]({{< relref "docs/getting-started/_index.md" >}}) flow with limited prerequisites.
+- **Setup**: Quollix provides a [guided installation]({{< relref "docs/getting-started" >}}) flow with limited prerequisites.
 - **Automated maintenance**: Quollix can [update installed apps and create backups]({{< relref "docs/usage/settings/maintenance.md" >}}), and run selected [service migrations]({{< relref "docs/project/app-store/service-migration.md" >}}) automatically. For example, updating Postgres to a new major version no longer requires administrators to run the migration commands by hand.
 - **Generated secrets**: Quollix generates [app secrets]({{< relref "docs/usage/app-secrets.md" >}}) automatically, so app installations do not need manual secret generation or injection steps.
 - **Official apps**: The Quollix team maintains [app definitions]({{< relref "docs/project/terminology.md" >}}) for selected services. See [official apps]({{< relref "/docs/introduction/apps.md" >}}) for the current list.
@@ -30,7 +30,7 @@ weight: 5
 
 ## App definitions and extensibility
 
-- **[App Store]({{< relref "docs/project/app-store/_index.md" >}})**: Install and manage official and third-party apps.
+- **[App Store]({{< relref "docs/project/app-store" >}})**: Install and manage official and third-party apps.
 - **Custom apps**: Create your own app definitions when the existing App Store entries do not cover a service.
 - **Software distribution**: If you build web software, the App Store can help you offer your product to customers who prefer self-hosting. Quollix provides a lower-friction option with guided setup and automated maintenance.
 - **Portable app definitions**: Apps are defined in human-readable YAML files that are released as open source.

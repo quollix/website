@@ -18,6 +18,7 @@ When [creating apps]({{< relref "docs/project/app-store/create-your-first-app" >
 ```
 
 - Each app definition must declare a [main service]({{< relref "docs/project/terminology.md" >}}).
+- Set the `quollix.port` label on additional services that should be accessible through [app domains]({{< relref "docs/usage/app-domains.md" >}}).
 - To get familiar with the conventions, we recommend reading these sections of the [app design recommendations]({{< relref "docs/project/app-store/app-design-recommendations.md" >}}):
   - [Official app repository]({{< relref "docs/project/app-store/app-design-recommendations.md#official-app-repository" >}})
   - [Environment variables]({{< relref "docs/project/app-store/app-design-recommendations.md#environment-variables" >}})

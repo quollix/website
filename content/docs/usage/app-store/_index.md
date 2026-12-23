@@ -6,12 +6,12 @@ no_list: true
 {{< ui-location "Apps" "Store" >}}
 
 This article explains the **App Store page** in the Quollix GUI.
-The actual [App Store]({{< relref "docs/project/app-store/_index.md" >}}) is a separate online service.
+The actual [App Store]({{< relref "docs/project/app-store" >}}) is a separate online service.
 The App Store lets you search and install apps on your Quollix server with just a few clicks.
 By default, the latest version is suggested for installation, but you have the option to install an older version.
 
 Quollix does not depend on the App Store.
-You can manually upload apps to, or download apps from, your Quollix server on the [installed apps]({{< relref "docs/usage/installed-apps/_index.md" >}}) page.
+You can manually upload apps to, or download apps from, your Quollix server on the [installed apps]({{< relref "docs/usage/installed-apps" >}}) page.
 The App Store is just the most convenient way to install and update apps.
 
 ## Versions page

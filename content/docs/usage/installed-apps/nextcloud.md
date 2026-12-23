@@ -70,13 +70,47 @@ Sign out and use the Quollix sign-in option.
 ## Syncing via Nextcloud client
 
 Nextcloud provides desktop and mobile client applications that sync files automatically.
-To use a Nextcloud client, set the Nextcloud access policy in Quollix to 'Public' so the client is not blocked by the custom Quollix authentication mechanism.
+To use a Nextcloud client, set the Nextcloud app's [access policy]({{< relref "docs/usage/installed-apps#access-policies" >}}) in Quollix to `Public` so the client is not blocked by the custom Quollix authentication mechanism.
+
+## EuroOffice
+
+EuroOffice is an open source alternative to Microsoft Office.
+It lets you collaboratively edit documents, spreadsheets and presentations directly in Nextcloud.
+
+### Quollix configuration
+
+Open [Extensions]({{< relref "../app-extensions.md" >}}), select Nextcloud and enable `eurooffice`.
+Nextcloud restarts with an additional container running the EuroOffice document server.
+
+Add the following [app domain]({{< relref "../app-domains.md" >}}): `eurooffice.<base-domain>` → `quollix_nextcloud_eurooffice`
+
+### Nextcloud configuration
+
+Install the EuroOffice client app in Nextcloud and add the internal Nextcloud hostname to the trusted domains.
+
+```bash
+php occ app:install eurooffice
+php occ config:system:set trusted_domains 2 --value=nextcloud
+```
+
+In Nextcloud, open **Administration settings → Administration → Nextcloud Office** and enter the following settings:
+
+- Nextcloud Office address: `https://eurooffice.<base-domain>/`
+- Secret key: The value of `SECRET_EUROOFFICE_JWT_SECRET` from Nextcloud's [app secrets]({{< relref "../app-secrets.md" >}})
+- Expand **Advanced server settings**:
+  - Nextcloud Office address for internal requests from the server: `http://eurooffice/`
+  - Server address for internal requests from Nextcloud Office: `http://nextcloud/`
+
+Click 'Save' and check that Nextcloud confirms the server settings were successfully updated.
+
+To test the integration, open the Files app and click '+ New'.
+You should now be able to create and edit documents, spreadsheets and presentations directly in Nextcloud.
 
 ## Updates
 
 Quollix can update the Nextcloud container.
-Installed Nextcloud apps/plugins are preserved but may not be updated automatically.
-If OIDC sign-in or another app stops working after the update, follow the [command setup](#running-commands), then run:
+Installed Nextcloud apps are preserved but may not be updated automatically.
+If OIDC sign-in or another app stops working after the update, run:
 
 ```
 php occ app:update --all
