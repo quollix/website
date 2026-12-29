@@ -2,70 +2,68 @@
 title: "Threat model"
 ---
 
-This document describes how Quollix mitigates threats to protect its digital infrastructure.
+This article describes how Quollix protects a self-hosted installation, which risks remain, and what administrators are responsible for.
 
-## Security measures
+## Network and transport security
 
-### Cryptography
+- **HTTPS:** Quollix redirects HTTP requests to HTTPS by default and starts with a self-signed certificate.
+  Accepting an unverified certificate can expose credentials to interception, especially during the first sign-in.
+  Use a [trusted certificate]({{< relref "docs/usage/system/settings/certificate.md" >}}) in production.
+- **Network exposure:** Administrators control which services are reachable from the LAN and the internet through host and network firewalls.
 
-We only use modern, well-tested cryptographic algorithms.
-Administrators can generate Let’s Encrypt–signed certificates or provide their own certificates to secure HTTPS endpoints.
-HTTP requests are redirected to HTTPS so users reach the encrypted endpoint by default.
+## Authentication and access control
 
-### Container isolation
+- **Stored credentials:** Quollix stores salted bcrypt hashes of local passwords and SHA-256 hashes of session tokens.
+  An attacker with a database copy can still guess weak passwords offline.
+- **Sessions:** Quollix keeps separate server-side sessions for its own interface and each app.
+- **Authorization:** Quollix checks user roles for protected operations.
+  An app's [access policy]({{< relref "docs/usage/apps/installed-apps#access-policies" >}}) controls who can reach it through Quollix.
+  Public apps allow access without a Quollix sign-in.
+  Each app is responsible for enforcing its own permissions.
+- **Single sign-on:** Quollix supports the OpenID Connect authorization code flow for confidential clients.
+  PKCE with `S256` is optional.
 
-Every app runs in its own Docker container with no shared volumes, networks, or Docker socket access, and with restricted Linux capabilities.
+## Container isolation
 
-### Defensive coding
+- **Networks and storage:** Each app has a dedicated Docker network and its own named volumes.
+  Containers within an app can communicate and share volumes.
+- **Privileges:** Quollix restricts Linux capabilities and does not mount the Docker socket into app containers.
+- **Shared kernel:** Containers share the host kernel.
+  A container escape or kernel vulnerability could expose the host and other apps.
 
-- Input validation and safe data handling help mitigate SQL injection, XSS, RCE, and similar attacks.
-- Protection against CSRF attacks is built into the security framework.
-- Cookies are hashed, and user passwords are salted and hashed. This means that even if a hacker gains access to the database, they won't be able to read this data in plain text. Therefore, cookies and strong passwords are effectively impossible to crack.
+## Application security
 
-### Supply chain security
+- **Cross-site request forgery:** Quollix checks request origins and uses `SameSite` cookies to help prevent forged requests.
+- **Internal services:** Keep databases and other internal services on the app's private network.
+  A compromised app, leaked configuration, or Docker daemon access can expose [generated credentials]({{< relref "docs/usage/apps/app-secrets.md" >}}) and give attackers access to these services.
+- **Log processing:** Quollix parses logs as data, but malicious entries could exploit vulnerabilities in [Grafana]({{< relref "docs/usage/apps/installed-apps/grafana" >}}) or its plugins.
 
-- Official apps are cryptographically signed, and Quollix verifies the signature when downloading them. This means that even if the App Store or an app release repository is compromised, attackers cannot silently modify official app content unless they also compromise the signing credentials.
-- Static code analysis tools run frequently.
-- Automated update tools support regular updates of Quollix infrastructure, libraries, and Docker images.
-- Official [app definitions]({{< relref "docs/project/terminology.md" >}}) pin container images by digest. This prevents mutable tags from silently resolving to different container content and improves reproducibility.
-- For third-party apps, Quollix verifies a maintainer trust chain. The Quollix maintainer approves an App maintainer account and signs the maintainer's public key with the official Quollix signing key. When a Quollix server downloads a third-party app definition, it verifies the maintainer key approval and then uses that maintainer key to verify the app version signature.
-  - This confirms that the app definition was published by the approved App maintainer, but it does not mean that Quollix reviewed, endorses, or guarantees the third-party app.
-- This does not remove upstream supply-chain risk in the Docker images used by an app. Administrators who require additional assurance can inspect apps and upload them manually instead of relying on the public App Store.
+## Supply chain security
 
-### Access control
+- **Official apps:** Quollix uses its official public key to verify signatures on official [app definitions]({{< relref "docs/project/glossary.md" >}}) downloaded from the App Store.
+- **Third-party apps:** The Quollix maintainer signs approved app maintainers' public keys.
+  Quollix verifies this signature before using the app maintainer's key to verify the definition.
+  Approving a maintainer's key does not imply review or endorsement of their apps.
+- **Container images:** A signed definition can reference vulnerable or malicious software.
+  Most official definitions pin images by digest to prevent tag changes from silently replacing image content.
+- **Updates:** Delayed updates can leave vulnerabilities unpatched.
+  Compromised signing keys or upstream releases can introduce malicious changes.
 
-- All endpoints enforce authentication and role-based authorization.
-- Quollix uses separate server-side authentication sessions for the Quollix UI and each app, keeping access to different services isolated.
-- Administrators can define access policies for apps, restricting access to specific users.
-- Quollix currently uses the OIDC authorization code flow for confidential clients with a client ID and client secret. PKCE is not required for this client type and is currently not enforced, which keeps integration simpler and improves compatibility with existing OIDC clients, such as apps.
+Review third-party and custom definitions and their image sources before installation.
+Consider who can publish future updates, especially when enabling automatic updates.
 
-### Backups and updates
+## Availability and recovery
 
-- Quollix automatically updates apps and creates backups.
-- Quollix allows backups to be stored on remote servers using end-to-end encryption. This enables disaster recovery in case of hardware failure or data loss, but must be set up by the administrator.
+- **Resource exhaustion:** Excessive traffic, malfunctioning or malicious apps, and high log volumes can exhaust CPU, memory, disk space, or network capacity.
+  Quollix does not enforce per-IP request limits or automatically ban IP addresses.
+  Administrators can configure rate limiting on a reverse proxy.
+- **Data loss:** Failed updates and hardware failures can cause data loss.
+  Quollix encrypts backups before sending them over SSH to a [backup server]({{< relref "docs/usage/system/settings/backup-server.md" >}}).
+  Recovery after a server failure requires both the backups and the settings needed to access and decrypt them.
+  Store a secure copy of these settings separately.
 
-## Limitations and assumptions
+## Administrator responsibilities
 
-The following areas remain under the administrator’s control and are out of scope for Quollix’s built-in safeguards.
-
-### Infrastructure
-
-- When administrators host Quollix on their own hardware, they are responsible for the physical security of the servers and networks.
-- Host OS, kernel, and Docker Engine updates must be maintained by the administrator to ensure security. Apps run in Docker containers rather than full virtual machines, which is lighter and easier to operate, but means container escape and kernel-level vulnerabilities remain part of the host security model.
-  We recommend using a simple, automatically updating system like Ubuntu, along with a cron job that reboots the system regularly to apply kernel upgrades.
-- OS-level network security such as firewall configuration must be enforced by the administrator to protect the deployment.
-- Quollix does not yet provide built-in IP banning or rate limiting. Resource-exhaustion attacks, including attempts to overload CPU, memory, disk, or network capacity, therefore remain a relevant threat and should currently be mitigated at the infrastructure layer, for example with a firewall or reverse proxy.
-
-### Apps and data
-
-- App Store content is not moderated, except for official apps. Third-party apps may contain malicious code, so we recommend that administrators only use trusted third-party sources or evaluate third-party apps before installation.
-- App updates depend on each app maintainer. Outdated apps may introduce vulnerabilities, and compromised app maintainer accounts or release repositories may result in malicious updates for third-party apps.
-- Official app definitions are maintained by Quollix. Custom and third-party app definitions are controlled by their authors or the server administrator.
-- Apps can use generated secrets for internal credentials such as database passwords, service passwords, admin tokens, and signing keys. These services are still intended to be reachable only inside the app's private Docker network, usually by the app's [main service]({{< relref "docs/project/terminology.md" >}}). Vulnerabilities such as SQL injection, remote code execution, leaked configuration, or an attacker with Docker-level access may still expose or misuse the internal service.
-- Resource exhaustion (CPU, memory, disk space): Malicious, compromised, or malfunctioning apps can consume excessive resources directly, or indirectly through excessive logs that are collected, parsed, and stored when the [Grafana app]({{< relref "docs/usage/installed-apps/grafana" >}}) is running.
-- Quollix log parsers treat log content as data and do not execute embedded code. Subsequent display in Grafana remains a potential attack vector if those viewers or their plugins contain vulnerabilities.
-
-### Miscellaneous
-
-- The owner of the Quollix installation is responsible for legal and regulatory compliance, such as privacy laws, although Quollix provides tools to help reduce the effort involved.
-- Quollix comes with a default self-signed certificate. This may be suitable for local testing or trusted LAN environments, but it is vulnerable to man-in-the-middle (MITM) attacks, especially during the first login before a trusted certificate is configured. To ensure security, administrators must upload or generate a trusted certificate as soon as possible and keep it up to date.
+- **Physical security:** Administrators hosting their own hardware control physical access to servers and network equipment.
+- **System maintenance:** Administrators maintain the host operating system, kernel, Docker Engine, and [Quollix itself]({{< relref "operations/automatic-updates.md" >}}).
+- **Compliance:** Administrators assess which legal and data protection requirements apply to their deployment.

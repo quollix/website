@@ -4,7 +4,7 @@ date: 2026-08-09
 ---
 
 Quollix now generates app-specific secrets automatically.
-The feature is documented on the [App secrets]({{< relref "docs/usage/app-secrets.md" >}}) page.
+The feature is documented on the [App secrets]({{< relref "docs/usage/apps/app-secrets.md" >}}) page.
 
 Newly installed apps use generated secrets automatically.
 Existing apps keep their previous internal credentials during migration.

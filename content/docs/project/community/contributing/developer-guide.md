@@ -2,17 +2,29 @@
 title: "Developer guide"
 ---
 
-Detailed coding conventions are maintained in the [agents repository](https://github.com/quollix/agents).
-They apply to both human-written and AI-assisted contributions.
+This guide explains how to prepare and submit code changes to Quollix.
+The coding conventions in the [agents repository](https://github.com/quollix/agents) apply to both human contributors and coding agents.
+Larger changes require enough programming experience to assess the tradeoffs and long-term maintenance costs.
 
-Larger code changes should only be made by someone with enough programming experience to understand the tradeoffs and maintenance impact.
+## Before you submit
 
-Before submitting code, run the relevant test suite and fix any failures.
-The Quollix maintainer also runs the test suite before release when preparing release artifacts.
+- **Small fixes** can go directly into a pull request (PR).
+- **Bug reports** should include steps to reproduce the problem, the expected result and the actual result.
+  Add screenshots or logs if useful.
+- **New features** require a feature suggestion issue and approval from the Quollix maintainer before you open a PR.
+
+## Submit a pull request
+
+1. **Find the relevant issue** or open one if needed.
+2. **Fork the repository** and create a branch.
+   For changes tied to an issue, use `<issueNumber>-<title>` as the branch name.
+3. **Make your changes**, run the relevant test suite and fix any failures.
+4. **Submit a pull request** on GitHub.
 
 ## AI-assisted contributions
 
-AI-assisted contributions are welcome, but a coding agent is a tool, not an autonomous software engineer.
-The contributor remains responsible for understanding, simplifying, and testing the submitted code.
-Unreviewed generated code, overly complex output, or "vibe coding" is strictly rejected.
-The final contribution must be intentional and consistent with the surrounding codebase.
+AI-assisted contributions are welcome.
+You are responsible for understanding, reviewing and testing every change.
+Keep the code as simple and lean as possible while preserving readability.
+Follow the conventions and design patterns of the surrounding codebase.
+The project rejects unreviewed or unnecessarily complex code.

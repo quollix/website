@@ -2,19 +2,20 @@
 title: "Log structuring"
 ---
 
-You can help improve app log structuring by reporting parsing problems or adding/improving parsers.
-To find log entries and inspect their fields, see [Finding logs in Grafana]({{< relref "docs/usage/installed-apps/grafana/grafana-details.md#finding-logs" >}}).
+Quollix automatically collects app logs when the Grafana app starts.
+Log parsers extract fields such as timestamps and severity levels so you can filter and analyze entries in Grafana.
+This article explains how to report parsing problems and contribute log parsers.
 
 ## Reporting parsing problems
 
-For official apps, if you find entries with `parsed=false` that you think should be parsed into structured fields, please report them through the [feedback page]({{< relref "docs/contact/feedback.md" >}}) or create a GitHub issue.
-You can also report missing or incorrectly extracted fields in parsed entries.
-Plain-text entries with no useful fields to extract do not need to be reported.
+[Inspect the log fields in Grafana]({{< relref "docs/usage/apps/installed-apps/grafana/grafana-details.md#finding-logs" >}}).
+For official apps, report missing or incorrect fields through the [feedback page]({{< relref "docs/contact/feedback.md" >}}) or a [GitHub issue](https://github.com/quollix/quollix/issues).
+Report entries with `parsed=false` only if they contain useful fields to extract.
 
 ## Contributing parsers
 
-To get started, clone the [Quollix source code](https://github.com/quollix/quollix) and search for `grok`.
-Quollix uses the [elastic/go-grok](https://github.com/elastic/go-grok) library for pattern-based log parsing.
-Supporting a new app may only require reusing an existing parser or adding a simple Grok pattern and registering the parser for the Compose service name.
-Other log formats may require custom parsing logic.
-In all cases, please implement unit tests for the parsers and use real logs from the service as test input.
+1. **Check existing parsers** in the [logging package](https://github.com/quollix/quollix/tree/main/src/server/logging).
+   If a parser already handles the format, map the Compose service name to it.
+2. **Add a parser if needed** and register it for the Compose service name.
+   A [Grok pattern](https://github.com/elastic/go-grok) may be enough, though some formats require custom logic.
+3. **Write unit tests** using representative log lines from the service.

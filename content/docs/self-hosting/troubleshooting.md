@@ -2,24 +2,52 @@
 title: "Troubleshooting"
 ---
 
-{{< details "I have forgotten my Quollix password. How can I reset it?" >}}
-You can ask an admin to reset your account password.
+{{< details "How do I reset a forgotten Quollix password?" >}}
+Ask an administrator for a [password reset link]({{< relref "docs/usage/identity/users.md#inviting-users-and-password-reset" >}}).
 
-If you are the only admin and have lost access to your account, you can reset the password by running the following command in the postgres container:
+If you're the only administrator, you can reset your password in the Quollix database.
+This preserves your account and leaves existing sessions active.
+
+**1. Generate a password hash**
+
+On a trusted Ubuntu machine, install `htpasswd` and enter your new password twice when prompted.
 
 ```bash
-psql -U postgres -d application -c "UPDATE users SET hashed_password = '\$2a\$10\$ly6w8BjJ35pdGOp3rdVnHOWmZzC/MQwdF5qSt8AQZk6WnhDqNSKqW' WHERE username = '<enter-your-username>';"
+sudo apt install apache2-utils
+htpasswd -nBC 10 '' | cut -d: -f2
 ```
 
-This resets the account password to 'password'.
+Copy the entire hash, including the leading `$`.
+Keep the hash private.
 
+**2. Open PostgreSQL**
+
+Run this command on the Docker host.
+
+```bash
+sudo docker exec -it quollix_postgres_postgres psql -n -U postgres -d application
+```
+
+**3. Reset your password**
+
+At the `psql` prompt, replace `<hash>` with the complete hash and `<username>` with your Quollix admin username.
+Keep the single quotes around both values.
+
+```sql
+UPDATE users SET hashed_password = '<hash>' WHERE username = '<username>';
+```
+
+Check that PostgreSQL reports `UPDATE 1`.
+Exit with `\q` and sign in with your new password.
 {{< /details >}}
 
 {{< details "What should I do if an app stops working after an update?" >}}
-If an official app maintained by Quollix stops working after an update, please report the issue through the [feedback page]({{< relref "docs/contact/feedback.md" >}}).
-Issues with unofficial third-party apps are outside the scope of Quollix.
-
-Before reporting an issue with an official app, note the version that caused the problem.
-Then restore the most recent backup from before the update and note the previous working version.
-Include the app name, the broken version, the previous working version, and any relevant logs in your report.
+1. **Record the affected version** and save relevant logs before restoring the app.
+2. **Restore the last working version** from a [pre-update backup]({{< relref "docs/usage/apps/backups.md" >}}) if available.
+   Restoring overwrites the app's current data, including changes made since the backup.
+3. **Check the [maintenance policy]({{< relref "docs/usage/apps/maintenance.md" >}}) after restoring.**
+   The backup includes the automatic update setting, so Quollix could install the same update again during daily maintenance.
+   Keep automatic updates off until the issue is resolved.
+4. **Report the issue** through [Feedback]({{< relref "docs/contact/feedback.md" >}}) for official apps or contact the third-party maintainer.
+   Include the app name, the last working version, the affected version, and relevant logs.
 {{< /details >}}

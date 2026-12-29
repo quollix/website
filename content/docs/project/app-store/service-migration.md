@@ -1,38 +1,31 @@
 ---
 title: "Service migration"
+weight: 40
 ---
 
-This article explains service migrations that Quollix can run automatically during app updates from the [App Store]({{< relref "docs/project/app-store" >}}).
-For example, updating Postgres to a new major version no longer requires administrators to run the migration commands by hand.
-The same service migration mechanism is also used when an administrator directly uploads an app version to Quollix.
+When [updating an app definition]({{< relref "update-apps.md" >}}), check the supported upgrade path for each service.
+Use [migration checkpoints]({{< relref "migration-checkpoints.md" >}}) if a service requires intermediate versions.
 
-## Current support
+## Migrations handled by Quollix
 
-Quollix currently handles these service migrations:
+Quollix runs these migrations for both App Store updates and updates uploaded directly to a Quollix server.
+To avoid incompatibilities, change only the image version and digest unless the migration requires other changes.
+Keep the Compose service name unchanged so Quollix can match the old and new services.
 
-| Service        | Migration behavior                                                                                                                                       |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Postgres       | On major version changes, Quollix exports a dump with `pg_dumpall` in the old container and imports it with `psql` in the new container.                 |
-| Zulip Postgres | Zulip's `zulip/zulip-postgresql` image follows the same Postgres migration flow.                                                                         |
-| RabbitMQ       | On RabbitMQ image version changes, Quollix starts the old RabbitMQ container and runs `rabbitmqctl enable_feature_flag all` before the update continues. |
+| Image | Trigger | What Quollix does |
+| --- | --- | --- |
+| `postgres` or `zulip/zulip-postgresql` | Major version change | Exports the old database cluster with `pg_dumpall` and restores it in the new container with `psql`. |
+| `rabbitmq` | Image version change | Runs `rabbitmqctl enable_feature_flag all` in the old container before updating. |
 
-### RabbitMQ
+For RabbitMQ, set a stable node name such as `RABBITMQ_NODENAME: rabbit@rabbitmq` so it survives container recreation.
 
-For RabbitMQ, app definitions should keep the RabbitMQ node name stable across container recreations during backups and updates, for example by setting the environment variable `RABBITMQ_NODENAME: rabbit@rabbitmq`.
+## Other services
 
-### MariaDB
-
-App maintainers publishing apps with MariaDB services can use MariaDB's built-in automatic upgrade handling:
+For MariaDB, you can enable the image's built-in upgrade mechanism in the app definition.
 
 ```yaml
 environment:
   MARIADB_AUTO_UPGRADE: "1"
 ```
 
-## Other services
-
-App maintainers should publish app versions that follow each service's official upgrade path.
-For these services, no additional manual migration steps are expected:
-
-- Redis
-- Valkey
+Redis and Valkey generally require no additional manual steps when you follow their supported upgrade paths.

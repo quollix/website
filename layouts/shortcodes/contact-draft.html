@@ -1,0 +1,4 @@
+{{- $draft := index hugo.Data.contact_drafts (.Get 0) -}}
+{{- $body := printf "Hi Quollix team,\n\n%s" $draft.body -}}
+{{- $query := querify "subject" $draft.subject "body" (replace $body "\n" "\r\n") -}}
+<a class="feedback-draft-button" href="mailto:contact@quollix.org?{{ replace $query "+" "%20" | safeURL }}">{{ default "Open draft" (.Get 1) }}</a>

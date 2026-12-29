@@ -2,16 +2,14 @@
 title: "Repository map"
 ---
 
-The public source code repositories are listed in the [Quollix GitHub organization](https://github.com/orgs/quollix/repositories).
-This page groups them by their role in the ecosystem.
-
-- Foundational standalone repositories
-  - **taskrunner**: CI task handling library
-  - **deepstack**: logging library
-- Shared Quollix libraries
-  - **common**: shared logic used by Quollix applications
-- Quollix applications
-  - **quollix**: main Quollix server application
-  - **store**: central App Store server, available at [store.quollix.org](https://store.quollix.org)
-- Public presence
-  - **website**: static website and documentation, available at [quollix.org](https://quollix.org)
+| Repository                                          | Purpose                                                                                        |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [agents](https://github.com/quollix/agents)         | Coding conventions and development guidelines for human contributors and coding agents         |
+| [apps](https://github.com/quollix/apps)             | Official app definitions                                                                       |
+| [common](https://github.com/quollix/common)         | Shared libraries and the Go API client in `quollix/api_client` for automation and integrations |
+| [dashboards](https://github.com/quollix/dashboards) | Grafana configuration and dashboards                                                           |
+| [deepstack](https://github.com/quollix/deepstack)   | Logging library                                                                                |
+| [quollix](https://github.com/quollix/quollix)       | Quollix server                                                                                 |
+| [store](https://github.com/quollix/store)           | [App Store](https://store.quollix.org) server                                                  |
+| [taskrunner](https://github.com/quollix/taskrunner) | Library for running CI tasks                                                                   |
+| [website](https://github.com/quollix/website)       | [Quollix website](https://quollix.org) and documentation                                       |

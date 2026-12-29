@@ -1,75 +1,76 @@
 ---
-title: Update apps
+title: "Update app definitions"
 weight: 20
 ---
 
-There are two ways to update app definitions:
+App maintainers can edit image tags and digests manually or use the Quollix Store Client (`qsc`) to update local app definitions before publishing them.
 
-- **Manual**: find the desired new Docker image tags and update the app definition yourself.
-- **Automatic**: use `qsc` to search for newer Docker image tags and their hashes, then write the selected updates to the app definitions.
+## Update images
+
+Run the following command to update all definitions in your configured apps folder.
+To update only one app, append its name, for example `./qsc local update hedgedoc`.
 
 ```bash
 ./qsc local update
 ```
 
-`qsc` reads the Compose YAML files from the apps folder configured during onboarding, fetches available tags from each image repository, and selects the highest tag that matches the format of the current tag.
+For each image, `qsc` looks for the highest tag matching the current tag format and writes the new tag and digest to the definition.
+
+{{< details "What if qsc cannot fetch all tags from Docker Hub?" >}}
+Docker Hub can limit anonymous requests when an image has many pages of tags.
+Create a Docker Hub personal access token, then run `./qsc local docker-hub set <username>`.
+Enter the token when prompted and retry the update.
+{{< /details >}}
 
 ### Pinning image tags
 
-You can also pin specific images by adding an `update.yml` file next to the apps folder:
+To pin an image tag, place `update.yml` in the parent directory of the configured apps folder.
+With the [onboarding example]({{< relref "join.md#configure-the-client" >}}), the layout is:
 
 ```plain
-/home/sampleuser/Documents/
-- quollix-apps/
-  - hedgedoc.yml
-- update.yml
+~/Documents/quollix-apps/
+├── definitions/
+│   └── hedgedoc.yml
+└── update.yml
 ```
 
-For example:
+Add the image name and tag to `update.yml`.
 
 ```yaml
 force_image:
   postgres: 17.5-alpine3.22
 ```
 
-During the update command, `qsc` updates the image to that exact tag.
-If an image already uses that tag, `qsc` does not search for newer tags.
+This setting applies to every selected app using the `postgres` image.
+If the tag already matches, `qsc` skips the search for newer tags.
 
-### Update verification
+## Test the update
 
-For production apps, verify the updated app definition before uploading it to the App Store.
-Manually upload the app definition on the Quollix [installed apps page]({{< relref "docs/usage/installed-apps" >}}) and check both cases:
+Review the changes and [validate the definition]({{< relref "docs/project/app-store/app-definition-conventions.md#validation" >}}).
 
-- Install from scratch to confirm the app works without prior app data.
-- Install on top of the previous running version to confirm updates and data migrations work for existing installations.
+```bash
+./qsc local validate hedgedoc
+```
 
-For that, upload a local app definition file such as `hedgedoc.yml` on the [installed apps page]({{< relref "docs/usage/installed-apps" >}}) and verify that the app works.
+On a test server, upload the local definition through [Installed apps]({{< relref "docs/usage/apps/installed-apps" >}}) and check both scenarios.
 
-### Update paths
+- **Fresh installation:** Install the app without existing data and verify that it starts and works.
+- **Update:** Install the previous version, create test data and apply the new definition.
+  Verify that [service migrations]({{< relref "service-migration.md" >}}) succeed and the data remains accessible.
 
-Update paths are chronological and one-way.
-When you upload a new version, Quollix servers will fetch it during their daily update routine and install it.
+## Publish the update
 
-Do not upload a new app definition that downgrades any service compared with an earlier uploaded version.
-Quollix may still treat the newer upload as the next update, and the downgrade can break the app.
-Also see the [migration checkpoints]({{< relref "docs/project/app-store/migration-checkpoints" >}}) article.
+Never publish a definition that downgrades a service, even if the main app version increases.
+Mark any required intermediate versions as [migration checkpoints]({{< relref "migration-checkpoints.md" >}}) before publishing a version that depends on them.
 
-### Docker Hub pagination limit
+Upload the tested definition to the App Store.
 
-When running automatic updates with `qsc`, Docker Hub images with many tags can fail because anonymous users have limited access to paginated tag results.
-To avoid this, create a Docker Hub account and configure `qsc` to authenticate when it fetches tags.
+```bash
+./qsc local upload hedgedoc
+```
 
-After creating a Docker Hub account, create an access token under Account Settings → Personal access tokens.
-Then store it with `qsc local docker-hub set <username>`.
-Subsequent updates will use these credentials.
+### Why can two versions have the same name?
 
-### Duplicate versions
-
-The App Store version is derived from the [main service]({{< relref "docs/project/terminology.md" >}}) image tag.
-For example, if the HedgeDoc image tag is `1.2.3`, the uploaded app version is `1.2.3`.
-
-This means duplicate version names are possible.
-If the app definition is updated later and only a side service changes, for example Postgres from `17.0` to `17.1`, the HedgeDoc version remains `1.2.3`.
-Uploading that app definition creates another App Store version named `1.2.3`.
-This is intentional.
-App Store versions are identified by version name and creation timestamp.
+The [main service]({{< relref "docs/project/glossary.md" >}}) image tag determines the version name.
+If only a side service such as Postgres changes, the name stays the same.
+The App Store orders versions by the creation timestamp that `qsc` assigns automatically on upload.

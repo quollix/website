@@ -1,10 +1,11 @@
 ---
 title: "Acknowledgements"
+weight: 20
 ---
 
-Quollix is made possible by people and organizations committed to free and open source software. We also acknowledge the developers of all [official apps]({{< relref "docs/introduction/apps.md" >}}) and the services that support them.
+Thank you to everyone who develops and maintains the free and open source software behind Quollix, its [official apps]({{< relref "docs/introduction/apps.md" >}}) and their supporting services.
 
-## Core platform
+## Platform and dependencies
 
 | Name                                        | Role                                           |
 | ------------------------------------------- | ---------------------------------------------- |
@@ -15,7 +16,7 @@ Quollix is made possible by people and organizations committed to free and open 
 | [Go](https://go.dev/)                       | primary implementation language                |
 | [Docker](https://docs.docker.com/engine/)   | application packaging and runtime isolation    |
 | [PostgreSQL](https://www.postgresql.org/)   | primary database                               |
-| [Restic](https://restic.net/)               | encrypted backups                              |
+| [restic](https://restic.net/)               | encrypted backups                              |
 | [Let's Encrypt](https://letsencrypt.org/)   | automated certificate issuance                 |
 | [Pico CSS](https://picocss.com/)            | frontend styling                               |
 

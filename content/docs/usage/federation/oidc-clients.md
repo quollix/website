@@ -1,15 +1,17 @@
 ---
 title: "OIDC clients"
+weight: 20
 ---
 
 {{< ui-location "Federation" "Clients" >}}
 
-Also see the [federation article]({{<relref "docs/usage/federation">}}).
+Register an external service as an OIDC client so users can sign in to it with their Quollix account.
+For apps installed on this server, use [single sign-on]({{< relref "docs/usage/apps/app-sso.md" >}}).
 
-This page lists generic OIDC clients that use Quollix as their OIDC provider.
-These clients are external services such as other Quollix servers.
-Apps that are OIDC clients are handled separately by the [App SSO feature]({{<relref "docs/usage/app-sso.md">}}).
+Give the client a name and specify the service’s domain.
+Use the generated client ID and client secret to configure Quollix as the service’s identity provider.
+See the [two-server example]({{< relref "docs/usage/federation#setup-example" >}}) for a Quollix client.
 
-Deleting an OIDC client immediately prevents that client from using Quollix as its OIDC provider.
-Regenerating credentials invalidates the existing OIDC client credentials.
-After regeneration, update the credentials in the client service so that users can sign in again.
+- **Regenerating credentials** immediately invalidates the old credentials.
+  Update the client service with the new values to restore sign-in.
+- **Deleting a client** immediately prevents new sign-ins through Quollix for that service.

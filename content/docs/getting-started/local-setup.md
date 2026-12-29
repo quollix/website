@@ -2,9 +2,10 @@
 title: "Local setup"
 ---
 
-This setup is meant for testing Quollix on your local PC:
+This setup is for local testing only.
+**Single sign-on to apps won’t work in this setup** because it uses `localhost` and self-signed certificates.
 
-1. Create a `docker-compose.yml`.
+1. **Create the Compose file**: Save the following as `docker-compose.yml`.
 
 ```yaml
 services:
@@ -23,21 +24,21 @@ services:
     restart: unless-stopped
 ```
 
-2. Run the following command in the same directory as the `docker-compose.yml` file:
+2. **Start Quollix**: Run this command in the same directory.
 
 ```bash
 sudo docker compose up -d
 ```
 
-3. Visit [http://localhost](http://localhost) in your browser, sign in with the default credentials (`administrator`/`password`). Quollix uses a self-signed HTTPS certificate by default. Your browser may show a certificate warning when you open Quollix or an installed app over HTTPS. For initial access you must accept the warning.
+3. **Sign in**: Open [https://quollix.localhost](https://quollix.localhost) and sign in as `administrator` with the password `password`.
+   Quollix and its apps use self-signed certificates, so your browser may show a warning for each local domain.
+   Accept the warning only for your local test installation.
 
-Now you can install apps from the App Store, start them, and open them.
+You can now install and open apps from the [App Store]({{< relref "docs/usage/apps/app-store/" >}}).
 
-Note: When you open a local app over HTTPS, your browser may show a warning because the app is served from another local domain with a self-signed certificate.
-Continue past the warning.
-The first request may return a "Bad Request" response.
-If that happens, open the app again.
-Subsequent attempts should work normally.
+## Troubleshooting
 
-Note: Single sign-on to apps is not expected to work in this local setup.
-It requires a valid base domain and a trusted certificate that covers the Quollix and app subdomains.
+{{< details "Why does an app show “Bad Request” when I first open it?" >}}
+The first request can fail after you accept the certificate warning.
+Open the app again.
+{{< /details >}}

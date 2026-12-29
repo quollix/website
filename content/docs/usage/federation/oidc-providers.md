@@ -1,23 +1,27 @@
 ---
 title: "OIDC providers"
+weight: 10
 ---
 
 {{< ui-location "Federation" "Providers" >}}
 
-Also see the [federation article]({{<relref "docs/usage/federation">}}).
+An external OIDC provider lets users sign in to Quollix with an account they already have elsewhere.
 
-This page lists external OIDC providers that users can use to sign in to Quollix.
-When an administrator adds an OIDC provider, Quollix shows that provider on the sign-in page.
-Users can click the provider button to sign in with that external OIDC provider.
+## Adding a provider
 
-Quollix supports sign-in through external identity providers using standards-based OpenID Connect.
-It is primarily tested with Quollix as the OIDC provider.
-Other OIDC-compatible providers may work, but provider-specific behavior is not actively tested by the Quollix project, at least not yet.
-If you use Quollix with another provider, feedback and integration reports are welcome through the [feedback page]({{< relref "docs/contact/feedback.md" >}}).
+1. Register Quollix as a client with the provider.
+   If it requires a redirect URI, use `https://quollix.<base-domain>/api/auth/oidc/callback`.
+2. Add the provider in Quollix using a name, the issuer domain and path (for example, `issuer.example.com/realms/<realm-name>` for Keycloak), and the client ID and secret from the provider.
 
-When a user signs in through an external OIDC provider, Quollix stores a linked sign-in method for that user.
-If the provider is deleted, those linked sign-in methods are removed and affected users can no longer use that provider to sign in until it is configured again.
+On first sign-in, Quollix creates a local account linked to the external identity.
 
-Deleting an external OIDC provider does not delete local Quollix user accounts.
-Administrators can still manage the user locally and enable password sign-in.
-If the deleted provider was the only sign-in method for a user, that user can no longer sign in until an administrator enables password sign-in.
+Quollix uses the standard OpenID Connect protocol and should work with any compliant provider.
+The Quollix team primarily tests sign-in [between Quollix servers]({{< relref "docs/usage/federation#setup-example" >}}).
+
+## Removing a provider
+
+Deleting a provider removes it as a sign-in option and preserves local accounts.
+If it is a user’s only sign-in method, there are two ways to keep or restore access.
+
+- **Before removal**, users can sign in through the provider and set a local password in their account settings.
+- **After removal**, an administrator can [generate a password reset link]({{< relref "docs/usage/identity/users.md#inviting-users-and-password-reset" >}}) for each affected user.

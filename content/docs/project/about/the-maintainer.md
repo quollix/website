@@ -1,5 +1,6 @@
 ---
 title: "Who is behind Quollix"
+weight: 10
 ---
 
 <a href="/images/personal-photo.jpeg">
@@ -10,11 +11,10 @@ title: "Who is behind Quollix"
 
 I'm Christoph Baier, the creator of Quollix.
 
-I care about privacy, open source, and digital sovereignty, which led me to self-host my own services.
-I'm also concerned about how much control over our digital infrastructure has become centralized.
-Whether that control is exercised by software vendors, cloud providers, or governments, the result is often the same: people and organizations become increasingly dependent on systems they neither own nor control.
+My interest in privacy, open source, and digital sovereignty led me to self-host my own services.
+I'm concerned about the growing concentration of control over our digital infrastructure in the hands of software vendors, cloud providers, and governments.
 
 Quollix is my attempt to make decentralization more practical.
-By making self-hosting simpler, I hope to give people and organizations the freedom to choose solutions that put openness, control, and long-term independence first.
+By simplifying self-hosting, I want to help people and organizations regain control over their data and infrastructure.
 
-I build Quollix in the open and welcome [feedback]({{< relref "docs/contact/feedback.md">}}) and [contributions]({{< relref "docs/project/community/contributing">}}) from anyone interested in making self-hosting more accessible.
+I develop Quollix in the open and welcome [feedback]({{< relref "docs/contact/feedback.md" >}}) and [contributions]({{< relref "docs/project/community/contributing" >}}).

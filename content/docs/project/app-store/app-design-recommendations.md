@@ -1,24 +1,10 @@
 ---
 title: "App design recommendations"
+weight: 60
 ---
 
-This article is meant for developers who want to distribute their software through the [App Store]({{< relref "docs/project/app-store" >}}).
-You are free to design your app in any way you like.
-However, following the recommendations ensures smooth integration with Quollix and improves the experience for administrators and end users.
-
-## Official app repository
-
-Tip: The [official app definitions](https://github.com/quollix/apps) provide working examples.
-Some recommendations below are easier to understand when compared with these examples.
-
-## Introduction and development model
-
-Any software that provides a web interface can be published as an app in the App Store.
-At a high level, the development and distribution flow looks like this:
-
-- You package your software as a Docker image and publish it to a public registry.
-- You provide an app definition that follows Quollix conventions and upload the app to the App Store.
-- Users can download the app from the App Store and install it on their Quollix servers.
+This article describes how to design software that integrates well with Quollix.
+The recommendations are intended for software developers who want to simplify deployment, configuration and operation of their software on Quollix.
 
 ## What Quollix handles for you
 
@@ -26,36 +12,31 @@ Quollix provides a standardized operational environment.
 App developers should assume that the following concerns are handled externally and do not need to be implemented by the app itself:
 
 - Reverse proxying and TLS certificate management
-- Update orchestration and restarts, but application database or configuration migrations must still be implemented
+- Update orchestration and restarts, but database or configuration migrations must still be implemented
 - Backups and restores
-- Log centralization and rotation, resource monitoring and alerting, see [Grafana app]({{< relref "docs/usage/installed-apps/grafana" >}})
+- Log centralization and rotation, resource monitoring and alerting, see [Grafana app]({{< relref "docs/usage/apps/installed-apps/grafana" >}})
 - Selected [service migrations]({{< relref "docs/project/app-store/service-migration.md" >}}) during app updates
-
-Relying on these platform features avoids duplication and prevents potential interference between app-level and platform-level behavior.
-
-## Design recommendations
 
 ### The ideal integration
 
 Ideally, an administrator installs an app, opens it, signs in directly through Quollix via OIDC, and can use the app without any manual setup.
-[Vikunja]({{< relref "docs/usage/installed-apps/vikunja.md" >}}) and [HedgeDoc]({{< relref "docs/usage/installed-apps/hedgedoc.md" >}}) are good examples of this model.
+[Vikunja]({{< relref "docs/usage/apps/installed-apps/vikunja.md" >}}) and [HedgeDoc]({{< relref "docs/usage/apps/installed-apps/hedgedoc.md" >}}) are good examples of this model.
 
 ### Platform compatibility
 
-- Apps should support both AMD64 and ARM64 architectures by [publishing a multi-platform Docker image](https://docs.docker.com/build/building/multi-platform) for the [main service]({{< relref "docs/project/terminology.md" >}}) and using multi-platform Docker images for [side services]({{< relref "docs/project/terminology.md" >}}).
+- Apps should support both AMD64 and ARM64 architectures by [publishing a multi-platform Docker image](https://docs.docker.com/build/building/multi-platform) for the [main service]({{< relref "docs/project/glossary.md" >}}) and using multi-platform Docker images for [side services]({{< relref "docs/project/glossary.md" >}}).
 
 ### Installation and updates
 
-- The app must be deployable using a simple `docker compose up` without manual pre- or post-installation steps.
-- Docker Compose service names:
-  - All services defined in the app definition must use clear, descriptive names that explicitly indicate the software they run. For example, use `postgres` instead of `db`, `database`, or `service1`.
-  - Quollix selects log parsers by Compose service name. When using a service already included in an official app, reuse its established name so that existing log structuring applies automatically. To add or adapt a parser, see [Log structuring]({{< relref "docs/project/community/contributing/log-structuring.md#contributing-parsers" >}}).
-- Docker image tags should use release versions in the format `X.Y.Z`, for example `1.2.3`.
-- App Docker containers are frequently started and stopped, which is why these operations should be fast.
-- Apps should be usable immediately on first visit and take users directly to the app's landing page. Avoid installation wizards and web-based configuration on first boot by using environment variables instead. Also avoid welcome popups, guided onboarding, tutorial modals, and informational overlays.
-- Updates should be non-interactive. When updated, the app should migrate database schemas and configuration automatically.
-- Apps should not perform self-updates from inside the running container. The App Store is the primary update mechanism and updates apps by changing Docker image tags and restarting services. In-container updates can create state that no longer matches the declared image version.
-- Apps should disable automatic update checks and in-app update notifications where possible. Administrators should not receive newer-version notices through the app UI, because the App Store is the primary update mechanism.
+- **Deployment:** The app must start with `docker compose up` without manual steps before or after installation.
+- **Restarts:** Containers start and stop frequently, so both operations should be fast.
+- **First visit:** Take users directly to the landing page.
+  Configure the app through environment variables to avoid setup wizards and web-based configuration on first boot.
+  Avoid welcome popups, guided onboarding, tutorial modals, and informational overlays.
+- **Migrations:** Apply database schema and configuration changes automatically during updates without prompting the administrator.
+- **Updates:** Quollix updates apps through the App Store by changing image tags and restarting services.
+  Avoid self-updates inside containers because they can leave the running software out of sync with the declared image version.
+- **Update notifications:** Disable automatic update checks and in-app notifications where possible so administrators receive update information through the App Store only.
 
 ### Networking and reverse proxy model
 
@@ -83,13 +64,9 @@ Internally managed config files are acceptable if they are fully controlled by t
 
 #### Environment variables
 
-If needed, apps should use the following environment variables provided by Quollix during deployment: `BASE_DOMAIN`, `CLIENT_ID`, `CLIENT_SECRET`, `IANA_TIMEZONE`, and generated `SECRET_*` values.
-On startup, the app should apply these values automatically.
-Restarting the app must be sufficient to adapt to configuration changes.
-
-Apps should not persist dynamic values injected through environment variables into long-lived application configuration.
+On startup, apps should automatically apply the [environment variables]({{< relref "docs/project/app-store/app-definition-conventions.md#environment-variables" >}}) supplied by Quollix.
+Avoid copying dynamic values into persistent configuration.
 For example, when `CLIENT_SECRET` changes, restarting the app with the new value should be sufficient.
-The administrator should not need to update the same value manually in the web UI or server settings.
 
 ### Operations
 
@@ -116,14 +93,13 @@ If the main service depends on other services, for example a database, it should
 - Exit with an error if the dependency is unavailable
 - Expose an HTTP health endpoint for the main service. It should return HTTP 200 only once the server is running, required migrations are complete, and required integrated services are available and compatible.
 
-If internal services require credentials, apps should use generated `SECRET_*` values instead of hard-coded defaults.
+If internal services require credentials, apps should use [generated app secrets]({{< relref "docs/project/app-store/app-definition-conventions.md#app-secrets" >}}) instead of hard-coded defaults.
 Authentication should still be enforced on public entry points, usually through the exposed web service port.
 
 #### Flexibility
 
 Apps should tolerate frequent restarts and operational changes, including:
 
-- Domain changes
 - User creation, deletion, or renaming
 - Configuration changes
 
@@ -137,14 +113,20 @@ For example, database services commonly include the matching database client, an
 ### Logging
 
 Apps should log to stdout and stderr without creating or rotating log files.
-Use structured JSON logging for Quollix's [log centralization]({{< relref "docs/usage/installed-apps/grafana" >}}).
+Use structured JSON logging for Quollix's [log centralization]({{< relref "docs/usage/apps/installed-apps/grafana" >}}).
 Emit one JSON object per line.
 Each object should include the event time, log level, and log message.
 Field names used by existing integrations are listed below, with the preferred name first.
 
-- Event time: `timestamp`, `time`, `t`, or `@timestamp`. Prefer UTC using RFC3339 with `Z`, for example `2026-10-04T12:34:56.123Z`. Fractional seconds are optional and may contain up to nine digits for nanosecond precision (`RFC3339Nano`). This should be the time the event occurred. Quollix records collection time separately.
-- Level: `level` or `log.level`. Prefer the values `trace`, `debug`, `info`, `warn`, `error`, or `fatal`. Uppercase values such as `INFO` and `WARN` are also accepted and normalized to lowercase internally.
-- Message: `message` or `msg`, containing a readable description of the event.
+- **Event time:** `timestamp`, `time`, `t`, or `@timestamp`.
+  Prefer UTC using RFC3339 with `Z`, for example `2026-10-04T12:34:56.123Z`.
+  Fractional seconds are optional and may contain up to nine digits for nanosecond precision (`RFC3339Nano`).
+  This should be the time the event occurred.
+  Quollix records collection time separately.
+- **Level:** `level` or `log.level`.
+  Prefer the values `trace`, `debug`, `info`, `warn`, `error`, or `fatal`.
+  Uppercase values such as `INFO` and `WARN` are also accepted and normalized to lowercase internally.
+- **Message:** `message` or `msg`, containing a readable description of the event.
 
 Keep the message text stable and put dynamic values in separate fields.
 Additional fields with meaningful context are encouraged.
@@ -172,31 +154,13 @@ This enables integration with Quollix features such as:
 By relying on an OIDC provider, apps can delegate authentication and core user management to a central system.
 However, the app remains fully responsible for enforcing its own authorization logic.
 
-At the moment, Quollix provides these claims for integration:
+Apps can use the following OIDC claims for identity, authorization, and role and group mapping.
 
-- Standard-style identity claims: `sub`, `name`, `preferred_username`, `email`
-- Standard token metadata claims in ID tokens: `iss`, `aud`, `exp`, `iat`, `nonce`
-- Quollix-specific custom claims: `role`, `groups`
-
-The custom claim `role` currently contains `admin` or `user`.
-The custom claim `groups` contains comma-separated list of [Quollix group names]({{< relref "docs/usage/groups" >}}) the user is member of.
-Apps can use these claims for authorization, role and group mapping if desired.
-
-#### App secrets
-
-Quollix automatically generates persistent values for environment placeholders whose name starts with `SECRET_`.
-Apps should use purpose-specific names, such as `SECRET_POSTGRES_PASSWORD`, `SECRET_SESSION_SECRET`, or `SECRET_ADMIN_TOKEN`.
-These values are stored with the installed app and remain stable across container restarts, app updates, and backups.
-
-App definition example:
-
-```yaml
-services:
-  myapp:
-    environment:
-      POSTGRES_PASSWORD: ${SECRET_POSTGRES_PASSWORD}
-    ...
-```
+- **Identity:** `sub`, `name`, `preferred_username`, and `email`.
+- **ID token metadata:** `iss`, `aud`, `exp`, `iat`, and `nonce`.
+- **Role:** The Quollix-specific `role` claim contains `admin` or `user`.
+- **Groups:** In both the ID token and the UserInfo response, `groups` is a JSON array of [Quollix group names]({{< relref "docs/usage/identity/groups" >}}), for example `["editors", "reviewers"]`.
+  Users without group memberships receive `[]`.
 
 #### OIDC integration
 
@@ -216,7 +180,6 @@ services:
       OIDC_CLIENT_ID: ${CLIENT_ID}
       OIDC_CLIENT_SECRET: ${CLIENT_SECRET}
       OIDC_ISSUER: https://quollix.${BASE_DOMAIN}
-    ...
 ```
 
 #### Identity model

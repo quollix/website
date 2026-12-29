@@ -42,6 +42,10 @@ details summary .faq-question {
   font-weight: bold;
 }
 
+.td-content details > summary + * {
+  margin-top: 1rem;
+}
+
 .feedback-draft-button {
   @extend .btn;
   @extend .btn-primary;

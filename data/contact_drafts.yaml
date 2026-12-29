@@ -1,0 +1,42 @@
+question:
+  subject: "Quollix feedback: Question or help"
+  body: |
+    What I'm trying to do:
+
+    What I've tried:
+
+    My question:
+security:
+  subject: "Quollix security: Vulnerability report"
+  body: |
+    Summary:
+
+    Affected component and version:
+
+    Steps to reproduce:
+
+    Potential impact:
+
+    Optional logs or screenshots (remove sensitive information first):
+
+    Suggested disclosure timeline:
+bug:
+  subject: "Quollix feedback: Bug report"
+  body: |
+    Affected component and version:
+
+    Steps to reproduce:
+
+    Expected result:
+
+    Actual result:
+
+    How often it happens:
+improvement:
+  subject: "Quollix feedback: Improvement suggestion"
+  body: |
+    My experience:
+
+    Suggested improvement:
+
+    How it would help:

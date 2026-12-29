@@ -2,14 +2,14 @@
 title: "Production setup"
 ---
 
-For an example walkthrough, see the [speedrun production setup video]({{< relref "docs/getting-started/videos/speedrun-production-setup.md" >}}).
-This guide shows how to install Quollix for production use.
-The examples assume a base domain such as `example.com`, referred to below as `<base-domain>`.
-A prerequisite is, that you own the domain.
+You need a domain you own.
+Replace `<base-domain>` with your domain, such as `example.com`, throughout this guide.
 
-1. **Choose a** [**deployment option**]({{< relref "docs/self-hosting/deployment-options.md" >}}).
-1. **Install Docker**: install Docker on the server, see [Getting started]({{< relref "docs/getting-started" >}}).
-1. **Create the Docker Compose file**: add a `docker-compose.yml` file:
+For a walkthrough, watch [Production setup in 8 minutes]({{< relref "docs/getting-started/videos/speedrun-production-setup.md" >}}).
+
+1. **Install Docker**: We recommend Ubuntu and [Docker Engine installed through `apt`](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
+2. **Choose a [deployment option]({{< relref "docs/self-hosting/deployment/deployment-options.md" >}})** and configure DNS for your server.
+3. <span id="create-compose-file"></span>**Create the Compose file**: Save the following as `docker-compose.yml`.
 
 ```yaml
 services:
@@ -25,55 +25,53 @@ services:
     restart: unless-stopped
 ```
 
-The following guides cover optional configuration and are usually unnecessary for a standard setup.
-Read them before starting the container if you want to [run Quollix behind a reverse proxy]({{< relref "docs/self-hosting/reverse-proxy.md" >}}) or [choose a custom initial administrator account]({{< relref "docs/self-hosting/initial-admin-account.md" >}}).
-
-4. **Start Quollix**: run the following command in the same directory as `docker-compose.yml`:
+4. **Start Quollix**: Run this command in the same directory.
 
 ```bash
 sudo docker compose up -d
 ```
 
-5. **Open the web interface**: visit `https://quollix.<base-domain>`. Quollix initially uses a self-signed certificate, so your browser will show a certificate warning. Continue only if you trust the network path to the server. A trusted certificate is configured later in this guide.
-1. **Find the initial password**: Quollix logs a random initial password on first startup:
+5. **Open the web interface**: Visit `https://quollix.<base-domain>`.
+   Your browser will warn you about the initial self-signed certificate.
+   Continue only if you trust the network path to the server.
+6. **Find the initial password**: Read the password Quollix generated on first startup from the container logs.
 
 ```bash
 sudo docker logs quollix_quollix_quollix | grep "initial admin password"
 ```
 
-7. **Sign in**: use the username `administrator` with the generated password from the logs. After signing in, open the [Settings]({{< relref "docs/usage/settings" >}}) page in Quollix.
+7. **Sign in** as `administrator` with the generated password and open [Settings]({{< relref "docs/usage/system/settings" >}}).
+8. **Set the [base domain]({{< relref "docs/usage/system/settings/base-domain.md" >}})** to `<base-domain>` and save.
+9. **Generate a [certificate]({{< relref "docs/usage/system/settings/certificate.md" >}})**: Start the challenge and follow the instructions.
+   Once you see the success message, restart your browser to clear the cached self-signed certificate.
 
-1. **Set the base domain**: set [base domain]({{< relref "docs/usage/settings/base-domain.md" >}}) to `<base-domain>`, and save.
-1. **Set up a certificate**: in the [certificate]({{< relref "docs/usage/settings/certificate.md" >}}) section, start the challenge, and follow the instructions to generate the certificate. Wait until you see a success message. Restart the browser because browsers usually cache the old self-signed certificate.
-
-Visiting `https://quollix.<base-domain>` should now use a certificate signed by Let's Encrypt.
+Open `https://quollix.<base-domain>` again to verify that the browser now shows a trusted Let's Encrypt certificate.
 
 ## Troubleshooting
 
-### Missing initial password
+{{< details "What if the initial password is missing from the logs?" >}}
+If you recreate the container, the database can retain the administrator account even though the new logs no longer contain the initial password.
 
-If you accidentally recreate the container before copying the initial password, the existing database volume may keep the old administrator account while the password is no longer visible in the logs.
-In that case, reset the initial installation state.
-This deletes the Quollix database and starts from a clean installation:
+**Warning: The following commands delete the Quollix database.**
+Only reset a fresh installation with no data you need to keep.
 
 ```bash
 sudo docker compose down
 sudo docker volume rm -f quollix_postgres_data
 ```
 
-Then start Quollix again:
+Start Quollix again and retrieve the new password from the logs.
 
 ```bash
 sudo docker compose up -d
 ```
+{{< /details >}}
 
 ## Next steps
 
-We recommend completing these steps for a production server:
+- **Automatic updates**: Enable [automatic updates for the Quollix server]({{< relref "docs/self-hosting/operations/automatic-updates.md" >}}).
+- **Backups**: Configure a [backup server]({{< relref "docs/usage/system/settings/backup-server.md" >}}) so you can restore your apps.
+- **Email alerts**: Configure [SMTP]({{< relref "docs/usage/system/email.md" >}}) and set a valid administrator email address to receive [alerts]({{< relref "docs/usage/system/alerts.md" >}}).
+- **Monitoring**: Install [Grafana]({{< relref "docs/usage/apps/installed-apps/grafana" >}}) to collect logs and resource metrics.
 
-- Enable [automatic updates]({{< relref "docs/self-hosting/automatic-updates.md" >}}) for the Quollix server.
-- Configure a [backup server]({{< relref "docs/usage/settings/backup-server.md" >}}) so you can recover your apps.
-- Configure [SMTP]({{< relref "docs/usage/email.md" >}}) and make sure your administrator account has a real email address so you can receive [email alerts]({{< relref "docs/usage/alerts.md" >}}) from Quollix.
-- Install the [Grafana app]({{< relref "docs/usage/installed-apps/grafana" >}}) to collect logs and host resource metrics.
-
-Optionally, the [Self-Hosting]({{< relref "docs/self-hosting" >}}) section provides additional guidance for running Quollix in a self-hosted environment.
+Continue to [Self-hosting]({{< relref "docs/self-hosting" >}}) for guidance on operating your server.

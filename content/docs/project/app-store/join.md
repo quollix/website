@@ -3,77 +3,61 @@ title: "Join the App Store"
 weight: 10
 ---
 
-Anyone who wants to publish app definitions through the App Store can request an app maintainer account.
-Account creation is manual for now.
-We ask for enough information to reduce spam, impersonation, namespace squatting, and misleading app maintainer names.
+You need an app maintainer account to publish app definitions.
+The Quollix maintainer reviews requests manually to prevent spam, impersonation and name squatting.
 
 ## Choose an app maintainer name
 
-An app maintainer name must contain only lowercase letters and digits and be between 3 and 20 characters long.
-Before requesting an account, check whether your desired app maintainer name is still available.
-In Quollix, open the [App Store page]({{< relref "docs/usage/app-store" >}}), enable the search for unofficial apps, enter the desired app maintainer name, and search.
-If there are no results, or if the first result has a different app maintainer name, the name is still available and you can request it.
+Choose a name with 3 to 20 lowercase letters (`a-z`) or digits (`0-9`).
+Search for it in the [App Store]({{< relref "docs/usage/apps/app-store" >}}) with unofficial apps included.
+If another app maintainer already uses that name, choose a different one.
 
-## Send account creation request
+## Request an account
 
-Generate a dedicated Ed25519 key pair for signing app uploads.
-Set a passphrase for the private key when prompted.
+Generate a dedicated Ed25519 key pair for signing app versions.
+Replace `<app-maintainer-name>` with your chosen name and set a passphrase when prompted.
 
 ```bash
 ssh-keygen -t ed25519 -f ~/.ssh/quollix_app_store -C "quollix-app-store:<app-maintainer-name>"
-```
-
-Print the public key and paste it into the request email below:
-
-```bash
 cat ~/.ssh/quollix_app_store.pub
 ```
 
-The public key is used to verify app versions signed with your private key.
-Quollix also uses it as part of the App Store maintainer trust chain.
-For details, see [Supply chain security]({{< relref "docs/self-hosting/threat-model.md#supply-chain-security" >}}).
-
-Use the draft below to send the request by email:
+Copy only the public key from the `.pub` file into the email draft, complete the remaining fields and send the request.
+Quollix uses the public key to [verify signed app versions]({{< relref "docs/self-hosting/threat-model.md#supply-chain-security" >}}).
 
 <button type="button" class="feedback-draft-button" onclick="window.openAppStoreAccountMailDraft()">Open draft</button>
 
-## Onboard your account
+## Activate your account
 
-When the request is accepted, a Quollix maintainer creates the account and sends the onboarding token by email.
-Download the `qsc` binary from the [GitHub Releases](https://github.com/quollix/store/releases) page, then run the commands below.
+Once your request is approved, you receive an onboarding token by email.
+Download the [Quollix Store Client](https://github.com/quollix/store/releases) (`qsc`) and run these commands from the directory containing the binary.
+Replace `<token>` and `<app-maintainer-name>` with your own values.
 
-Use the token to activate the account and set a password for your account:
+Set your account password and sign in.
 
 ```bash
 ./qsc onboarding setup-password <token>
-```
-
-Sign in with your app maintainer name and password:
-
-```bash
 ./qsc account sign-in <app-maintainer-name>
 ```
 
-Set the file path to the private key corresponding to the Ed25519 public key you provided in the request email.
-The private key is used to sign uploaded app versions:
+## Configure the client
+
+Point `qsc` to your signing key and create a local folder for your app definitions.
 
 ```bash
 ./qsc onboarding set-private-key ~/.ssh/quollix_app_store
+mkdir -p ~/Documents/quollix-apps/definitions
+./qsc onboarding set-apps-directory ~/Documents/quollix-apps/definitions
 ```
 
-Create a folder for your local app definitions and save its path in `qsc`:
-
-```bash
-mkdir -p /home/sampleuser/Documents/quollix-apps
-./qsc onboarding set-apps-directory /home/sampleuser/Documents/quollix-apps
-```
-
-Display App Store account and local configuration:
+Check your account and local configuration.
 
 ```bash
 ./qsc account details
 ./qsc session show
 ```
+
+You can now [create your first app]({{< relref "create-your-first-app.md" >}}).
 
 <script>
   const openAppStoreAccountMailDraft = () => {
@@ -115,7 +99,3 @@ I understand that Quollix may send me non-marketing service emails related to my
 
   window.openAppStoreAccountMailDraft = openAppStoreAccountMailDraft
 </script>
-
-## Next steps
-
-Next, read the article about [creating your first app]({{< relref "docs/project/app-store/create-your-first-app" >}}).

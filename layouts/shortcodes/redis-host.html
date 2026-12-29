@@ -1,8 +1,8 @@
 ## Redis host configuration
 
-This app uses [Redis](https://redis.io/). To support reliable background saves, enable memory overcommit once on the Docker host. Run as root on the host:
+On the Linux Docker host, set `vm.overcommit_memory` as [recommended by Redis](https://redis.io/docs/latest/operate/oss_and_stack/management/admin/).
 
 ```sh
-printf 'vm.overcommit_memory = 1\n' > /etc/sysctl.d/99-redis.conf
-sysctl -p /etc/sysctl.d/99-redis.conf
+echo 'vm.overcommit_memory = 1' | sudo tee /etc/sysctl.d/99-redis.conf
+sudo sysctl -p /etc/sysctl.d/99-redis.conf
 ```
